@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom scrollbar styling */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(5, 7, 10, 0.5);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.2);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.4);
+}
+
+/* Print Stylesheet for High-Quality PDF Resume Export */
+@media print {
+  html, body, #root, .min-h-screen, .bg-\[\#05070a\] {
+    background: #ffffff !important;
+    color: #1e293b !important; /* slate-800 */
+  }
+  
+  /* Hide UI elements such as navigation, headers, footers, buttons, sidebars */
+  header, footer, button, aside, .no-print, [id*="btn-"], [class*="sticky"] {
+    display: none !important;
+  }
+  
+  /* Ensure backgrounds and colors are printed exactly as styled */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    text-shadow: none !important;
+  }
+  
+  /* Adjust container width and padding for print margins */
+  .max-w-4xl {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  /* Soft border light color override */
+  [class*="border-slate-"], [class*="border-slate-800"], [class*="border-slate-900"] {
+    border-color: #cbd5e1 !important; /* slate-300 */
+  }
+  
+  /* High contrast colors for print reading */
+  .text-white {
+    color: #0f172a !important; /* slate-900 */
+  }
+  
+  .text-slate-200, .text-slate-300, .text-slate-400 {
+    color: #334155 !important; /* slate-700 */
+  }
+  
+  .text-slate-500, .text-slate-600 {
+    color: #475569 !important; /* slate-600 */
+  }
+  
+  .text-blue-400, .text-blue-500 {
+    color: #1d4ed8 !important; /* deep corporate blue */
+  }
+  
+  /* Strip gradients and shadow glow on print */
+  [class*="bg-gradient-to-"], [class*="from-slate-"], [class*="to-"] {
+    background: #f8fafc !important; /* light slate background for cards */
+    background-image: none !important;
+  }
+  
+  [class*="shadow-"] {
+    box-shadow: none !important;
+  }
+  
+  /* Clean bullet spacing and text layout */
+  li span {
+    color: #1e293b !important;
+  }
+
+  /* Prevent section splitting across pages */
+  section, .resume-section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 2rem !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Aviation Executive Portfolio",
+  "description": "Interactive aviation executive presentation portfolio showcasing station operations, international career progression, core competencies, and career history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
